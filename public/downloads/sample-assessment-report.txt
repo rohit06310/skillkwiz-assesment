@@ -1,0 +1,10 @@
+SkillKwiz sample assessment report
+
+This is a sample report for demonstration purposes only.
+
+Assessment status: Complete
+Overall result: Sample data
+Skills assessed: Java, SQL, C#
+Percentile score: 85
+
+This sample does not contain a real candidate assessment.
