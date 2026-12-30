@@ -1,75 +1,91 @@
-# SkillKwiz
+# SkillKwiz — Skill Assessment Solutions
 
-SkillKwiz is a skill-assessment website for candidates and employers. It presents assessment services, learning resources, and sample candidate workflows in a responsive Next.js application.
+SkillKwiz is a Next.js web application for a skill assessment and hiring verification platform (**"Verified Skills, Simplified Hiring"**) that connects employers and candidates for proctored skill evaluations in secure testing centers.
 
 ## Features
 
-- Four-slide homepage banner with keyboard-accessible controls and reduced-motion support
-- Pages for the company, services, and assessment-related articles
-- Candidate and employer registration flows
-- Employer candidate-list demo with a downloadable sample assessment report
-- Responsive layout and locally hosted images, animations, and video
+- **Landing Page (`/`):**
+  - 4-slide featured banner carousel highlighting secure testing centers, multi-layered identity verification, talent selection, and the skill library.
+  - Animated skill authentication showcase and value proposition cards (Skill Library, Secure Testing, Flexible Pricing).
+  - Client testimonials carousel and sign-in / sign-up entry section.
+- **About Us (`/about`):**
+  - Company vision, mission, and purpose cards, leadership overview, and embedded video presentation.
+- **Services Portal (`/services`):**
+  - **Employee Flow:** Registration and assessment slot scheduling (company selection, location, testing center, date/time, and confirmation modal).
+  - **Employer Flow:** Registration, employer profile, skill assessment requests (candidate details, resume upload, skill tags, cost unit, and confirmation modal), and candidate list with search/filters and downloadable sample assessment reports.
+- **Blog (`/blog`):**
+  - Curated articles on upskilling, gamified learning, soft vs. hard skills, and career growth.
 
-> **Demo notice:** Authentication, registration, assessment scheduling, and candidate records are front-end demonstrations. They do not connect to an authentication provider or backend, and the downloadable report contains sample data only.
+## Tech Stack
 
-## Tech stack
+- **Framework:** Next.js `15.2.4` (App Router, Turbopack)
+- **Language:** TypeScript `^5`, React `^19`
+- **Styling & UI:** Tailwind CSS `^3.4.17`, Radix UI / shadcn/ui components (`components/ui/`), Lucide React icons, Framer Motion
+- **Forms & Validation:** `react-hook-form`, `zod`, `@hookform/resolvers`
 
-- [Next.js](https://nextjs.org/) 15 with the App Router
-- [React](https://react.dev/) 19 and [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Radix UI](https://www.radix-ui.com/) and [Lucide](https://lucide.dev/)
-
-## Requirements
-
-- Node.js 18.18 or newer
-- pnpm (the project includes a `pnpm-lock.yaml`)
-
-If pnpm is not installed separately, use Corepack, which ships with supported Node.js releases.
-
-## Run locally
-
-Clone the repository and install its dependencies:
-
-```bash
-git clone https://github.com/rohit06310/skillkwiz-assesment.git
-cd skillkwiz-assesment
-corepack pnpm install
-```
-
-Start the development server:
-
-```bash
-corepack pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Available scripts
-
-| Command | Purpose |
-| --- | --- |
-| `corepack pnpm dev` | Start the development server with Turbopack |
-| `corepack pnpm build` | Create an optimized production build |
-| `corepack pnpm start` | Serve the production build |
-| `corepack pnpm lint` | Run the configured Next.js lint command |
-
-## Project structure
+## Project Structure
 
 ```text
-app/                  App Router pages and global styles
-components/           Site sections, forms, and reusable UI components
-hooks/                Shared React hooks
-lib/                  Shared utilities
-public/               Images, video, animations, and sample downloads
-styles/               Additional global styles
+skillKwiz/
+├── app/
+│   ├── about/page.tsx        # About Us page
+│   ├── blog/page.tsx         # Blog & knowledge articles page
+│   ├── services/page.tsx     # Employee & Employer services portal
+│   ├── globals.css           # Global styles & animations
+│   ├── layout.tsx            # Root layout with SiteHeader & SiteFooter
+│   └── page.tsx              # Home page
+├── components/
+│   ├── ui/                   # Reusable Radix/shadcn UI primitives
+│   ├── authenticate-skills-section.tsx
+│   ├── employee-registeration.tsx
+│   ├── employer-assessment-request.tsx
+│   ├── employer-candidate-list.tsx
+│   ├── employer-profile.tsx
+│   ├── employer-registeration.tsx
+│   ├── letter-carousel.tsx
+│   ├── login-form.tsx
+│   ├── login-section.tsx
+│   ├── schedule-assessment.tsx
+│   ├── site-footer.tsx
+│   ├── site-header.tsx
+│   ├── success-message.tsx
+│   ├── testimonials-section.tsx
+│   └── why-choose-section.tsx
+├── public/
+│   ├── downloads/            # Sample downloadable assessment report
+│   └── images/               # Logos, banners, videos, and page assets
+├── package.json
+└── tailwind.config.ts
 ```
 
-## Main routes
+## Getting Started
 
-| Route | Page |
+### Prerequisites
+
+- Node.js (v18+ recommended)
+- `npm` (or `pnpm`)
+
+### Installation & Development
+
+```bash
+# Install dependencies
+npm install
+
+# Run the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+
+### Available Scripts
+
+| Command | Description |
 | --- | --- |
-| `/` | Homepage and featured banner carousel |
-| `/about` | Company information and video |
-| `/services` | Login, registration, and assessment demo flows |
-| `/blog` | Learning and skills articles |
-| `/services?signup=true` | Employee sign-up flow |
+| `npm run dev` | Starts the Next.js development server with Turbopack |
+| `npm run build` | Creates an optimized production build |
+| `npm run start` | Starts the production server |
+| `npm run lint` | Runs `next lint` |
+
+## Current Scope
+
+This repository is a frontend application using local React state and mock data for authentication, candidate lists, and assessment scheduling. Backend API routes and database persistence are not yet connected.
